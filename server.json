@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pipeworx-io/india-gstin",
+  "title": "India Gstin",
+  "description": "India GSTIN format and checksum check -- LOCAL ONLY.",
+  "version": "0.1.0",
+  "websiteUrl": "https://pipeworx.io/packs/india-gstin",
+  "repository": {
+    "url": "https://github.com/pipeworx-io/mcp-india-gstin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://gateway.pipeworx.io/india-gstin/mcp"
+    }
+  ]
+}

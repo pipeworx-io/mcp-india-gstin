@@ -1,0 +1,69 @@
+[
+  {
+    "name": "gstin_check",
+    "description": "Check an Indian GSTIN (Goods and Services Tax Identification Number) for FORM and CHECKSUM only, locally, with no upstream call: 15 characters, valid state code, embedded PAN shape, entity number, the fixed letter Z and the mod-36 check character. Returns the state, the PAN and the PAN holder category the number encodes. This does NOT tell you whether the GSTIN is registered or active, or who holds it: the official GST register lookup is behind a captcha and cannot be queried. A malformed or wrong-checksum number is refused with a named user_error saying what was wrong.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "gstin": {
+          "type": "string",
+          "description": "The 15-character GSTIN, e.g. \"27AAAAA0000A1Z5\". Spaces and hyphens are ignored; case does not matter."
+        }
+      },
+      "required": [
+        "gstin"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "gstin": {
+          "type": "string",
+          "description": "The normalised 15-character GSTIN."
+        },
+        "valid_format_and_checksum": {
+          "type": "boolean",
+          "description": "Always true on a returned result; a number that fails is refused with a user_error."
+        },
+        "registration_checked": {
+          "type": "boolean",
+          "description": "Always false: no register was queried."
+        },
+        "scope": {
+          "type": "string",
+          "description": "Plain statement that only format and check character were verified."
+        },
+        "state_code": {
+          "type": "string"
+        },
+        "state_name": {
+          "type": "string"
+        },
+        "pan": {
+          "type": "string",
+          "description": "The 10-character PAN embedded in the GSTIN."
+        },
+        "pan_holder_category": {
+          "type": "string",
+          "description": "Holder category from the PAN 4th character."
+        },
+        "entity_number": {
+          "type": "string",
+          "description": "Registration count for this PAN within the state (1-9, then A-Z)."
+        },
+        "check_character": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "gstin",
+        "valid_format_and_checksum",
+        "registration_checked",
+        "scope"
+      ]
+    }
+  }
+]

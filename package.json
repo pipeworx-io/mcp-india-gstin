@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-india-gstin",
+  "version": "0.1.0",
+  "description": "India GSTIN format and checksum check -- LOCAL ONLY.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-india-gstin": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "india-gstin"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-india-gstin.git"
+  },
+  "mcpName": "io.github.pipeworx-io/india-gstin",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "india-gstin",
+    "gatewaySlug": "india-gstin",
+    "sourceHash": "v1-cb4108ce9720e1dc710a44b0ca52bc5ff6300b72b7f1becb1e78c3f99767c89f",
+    "sourceCommit": "29f9beb118cd8fec833a15f24cdcc64687f6b6ff"
+  }
+}
